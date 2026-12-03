@@ -1,0 +1,146 @@
+{
+  "nodes": {
+    "helium": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      },
+      "locked": {
+        "lastModified": 1792017905,
+        "narHash": "sha256-g7e/fH33cs/Et8ppLAFb2Xh2SYeb5jd7DZ8Os+KzK/U=",
+        "owner": "amaanq",
+        "repo": "helium-flake",
+        "rev": "ae0f6aa2386da60f48ab8c5e12cfbc85159d53f7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "amaanq",
+        "repo": "helium-flake",
+        "rev": "ae0f6aa2386da60f48ab8c5e12cfbc85159d53f7",
+        "type": "github"
+      }
+    },
+    "home-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796067365,
+        "narHash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "475da2fb56cd614867ca5609822d0423463df245",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.11",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "inir": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794586188,
+        "narHash": "sha256-vHns41Nld7tuIThs5v4TlK+nzEe9ZyPLUMWpPy2AaEA=",
+        "owner": "snowarch",
+        "repo": "inir",
+        "rev": "121f0c7ace98f5a757a25f4923d9b9d734a6a7bc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "snowarch",
+        "repo": "inir",
+        "rev": "121f0c7ace98f5a757a25f4923d9b9d734a6a7bc",
+        "type": "github"
+      }
+    },
+    "niricapture": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796265142,
+        "narHash": "sha256-KLez/RJNuAgKwrk8pGbWotTT11/2+2g+RJ/3QOXPOMU=",
+        "owner": "r3dg0d",
+        "repo": "NiriCapture",
+        "rev": "7db3cf1903ee3c6e1a7ade587e3c3a22bc145621",
+        "type": "github"
+      },
+      "original": {
+        "owner": "r3dg0d",
+        "ref": "v0.1.0",
+        "repo": "NiriCapture",
+        "type": "github"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1791594108,
+        "narHash": "sha256-XK4KceonkwD8LuMAt/vNrz982mXJM5jeHAxMwsUXXAQ=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "6510408d147d8c5e6d76043e899e9251756f6a75",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1796121032,
+        "narHash": "sha256-ktTR7WJl5cgkvMsqlU7QSa49E9jg8R6MwjbjVrbWNc4=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "3fa8acbc070dd90e4fca0ddf94ed5d7a891c889b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "3fa8acbc070dd90e4fca0ddf94ed5d7a891c889b",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "helium": "helium",
+        "home-manager": "home-manager",
+        "inir": "inir",
+        "niricapture": "niricapture",
+        "nixpkgs": "nixpkgs_2",
+        "unstable": "unstable"
+      }
+    },
+    "unstable": {
+      "locked": {
+        "lastModified": 1795155813,
+        "narHash": "sha256-9dFqyDnQ8fKpkdv5pha+S7qR1HXIiJ8Ndkv+CXDzJu8=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "b758f1622588b4d5ce019971748a68be80e5943c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "b758f1622588b4d5ce019971748a68be80e5943c",
+        "type": "github"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

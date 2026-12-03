@@ -1,0 +1,13 @@
+{
+  "panelFamily": "ii",
+  "apps": {
+    "browser": "helium",
+    "discord": "equibop",
+    "terminal": "ghostty",
+    "pinned": ["org.gnome.Nautilus", "helium", "com.mitchellh.ghostty"]
+  },
+  "appearance": { "iconTheme": "Papirus-Dark" },
+  "background": {
+    "wallpaperPath": "@HOME@/.local/share/wallpapers/iNiR/Basalt.png"
+  }
+}

@@ -46,7 +46,8 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # JACK apps run through `pw-jack` (installed below) instead of the
+    # deprecated global jack.enable, which sets LD_LIBRARY_PATH system-wide.
     wireplumber.enable = true;
   };
 
@@ -65,6 +66,7 @@
     nodejs_24
     ghostty equibop nautilus ffmpegthumbnailer appimage-run
     desktop-file-utils papirus-icon-theme
+    pipewire.jack # pw-jack
   ]) ++ [
     (import inputs.unstable {
       system = pkgs.stdenv.hostPlatform.system;

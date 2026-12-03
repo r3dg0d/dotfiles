@@ -28,16 +28,18 @@ My workstation, fully declarative: a NixOS flake with Home Manager, the
 | **Login** | SDDM, iNiR's `ii-pixel` theme with the Basalt wallpaper |
 | **Screenshots / recording** | [NiriCapture](https://github.com/r3dg0d/NiriCapture) + iNiR's recorder (kept in sync) |
 | **Terminal** | Ghostty, JetBrainsMono Nerd Font 12 |
-| **Theme** | dark (`prefer-dark`), Papirus-Dark icons, Bibata-Modern-Ice cursor (24), Darkly Qt style via the KDE platform theme |
+| **Theme** | dark (`prefer-dark`), WhiteSur-dark icons and Google Sans Flex (set in iNiR; Papirus-Dark is the declarative default), Bibata-Modern-Ice cursor (24), Darkly Qt style via the KDE platform theme |
 | **Apps** | Nautilus, Helium (web apps), Equibop, Mission Center, qBittorrent, ChatGPT, Claude Desktop, Claude Code |
-| **Audio** | PipeWire (Pulse, ALSA, JACK) + WirePlumber |
+| **Audio** | PipeWire (Pulse, ALSA; JACK apps via `pw-jack`) + WirePlumber |
 | **GPU** | NVIDIA open kernel module 595.104.02 (RTX 4090) |
 | **VR** | WiVRn, SteamVR capability fix, VRChat with Proton-CachyOS / Proton-GE |
 | **Other** | Mullvad VPN, Flatpak, fwupd, GVFS/udisks2, nix-ld |
 
-> [!NOTE]
-> No desktop screenshot yet: I only publish screenshots I have checked for
-> private content. The wallpapers are in [`home/wallpapers/`](home/wallpapers).
+![niri + iNiR desktop](docs/screenshots/desktop.jpg)
+
+<sub>iNiR's Material (`ii`) panel family on niri, 3440×1440 scaled down. The
+now-playing title in the bar is blurred. Wallpaper from Wallhaven (not
+included); the declarative defaults are in [`home/wallpapers/`](home/wallpapers).</sub>
 
 ## My projects used here
 
@@ -68,7 +70,8 @@ My workstation, fully declarative: a NixOS flake with Home Manager, the
 │   ├── niri/                   config.kdl + config.d/10…90 *.kdl
 │   └── wallpapers/             Basalt, Tidal (3440×1440)
 ├── pkgs/nixos-update-glass/    iNiR update widget (Home Manager module)
-└── patches/                    iNiR recorder toggle fix
+├── patches/                    iNiR recorder toggle fix
+└── docs/screenshots/           README screenshots
 ```
 
 Machine-specific values (user name, host name, where the flake lives) are in

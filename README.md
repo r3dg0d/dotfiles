@@ -1,143 +1,218 @@
-# dotfiles — deep-space
+<div align="center">
 
-A niri rice for NixOS: near-black space, violet accents (`#b46bff`, same as
-[r3dg0d.github.io](https://r3dg0d.github.io)), a soft green highlight and an original
-procedurally generated nebula wallpaper. Ghostty runs a [GhostFX](https://github.com/r3dg0d/ghostfx)
-nebula shader; waybar and the widgets are set in [Cellforge](https://github.com/r3dg0d/cellforge-font),
-[Zerodot](https://github.com/r3dg0d/zerodot-font) and [NullType](https://github.com/r3dg0d/nulltype-font).
+# dotfiles
 
-Plain NixOS, channel-based (nixos-26.05). No home-manager, no flakes required for the rice itself.
+**NixOS · niri · iNiR shell**
 
-![Desktop — niri, waybar, Ghostty with GhostFX nebula + fastfetch](previews/desktop.png)
+My workstation, fully declarative: a NixOS flake with Home Manager, the
+[niri](https://github.com/niri-wm/niri) scrollable-tiling compositor and the
+[iNiR](https://github.com/snowarch/inir) Quickshell desktop shell.
 
-<sub>Captured on a running niri 26.04 session (3440×1440, scaled to 2560 for the repo). The
-[SDDM theme](previews/sddm.png) is the real greeter rendered by `sddm-greeter-qt6 --test-mode`.</sub>
+![NixOS 26.11](https://img.shields.io/badge/NixOS-26.11-5277c3?logo=nixos&logoColor=white)
+![niri 26.04](https://img.shields.io/badge/niri-26.04-8a7cff)
+![iNiR](https://img.shields.io/badge/shell-iNiR-1f2430)
+![Home Manager](https://img.shields.io/badge/Home%20Manager-26.11-41439a)
+![flakes](https://img.shields.io/badge/nix-flakes-7ebae4)
 
-> The previous NixOS workstation configuration (Hyprland, Ambxst, Ghostty CRT) is preserved on the
-> [`nixos-workstation-archive`](https://github.com/r3dg0d/dotfiles/tree/nixos-workstation-archive) branch.
+</div>
 
-## What's inside
+---
 
-| Path | What |
-|------|------|
-| `palette/palette.json` | The single palette (names, hex, usage). Everything is generated from it |
-| `templates/` | Config templates with `{{color}}` placeholders |
-| `config/` | Rendered configs (what gets installed): niri, ghostty + shader, waybar, fuzzel, mako, fastfetch, SDDM theme |
-| `config/quickshell/` | Purple Galaxy Quickshell 0.3 widgets (see below) |
-| `bin/`, `share/` | Launchers, `.desktop` entries and icons (`install.sh` places these) |
-| `wallpaper/` | `deep-space.png` (3840×2160), a 1440p copy for SDDM, and `deep-space-live.mp4` (24 s seamless loop, 1440p H.264) |
-| `nix/rice.nix` | NixOS module: packages, Nerd Font, SDDM theme (`services.displayManager.sddm.theme = "deep-space"`) |
-| `nix/sddm-theme.nix` | The SDDM theme as a package (Qt 6, imports only `QtQuick`) |
-| `nix/modules/` | Optional snapshots of the machine's rice-related NixOS modules (fonts, Quickshell, kernel, NVIDIA, …). Not imported by `rice.nix` — see [`nix/modules/README.md`](nix/modules/README.md) |
-| `tools/render.py` | Re-renders `templates/` → `config/` after you change the palette |
-| `tools/gen-wallpaper.py` | Regenerates the wallpaper (numpy + pillow; any size/seed) |
-| `tools/gen-live-wallpaper.py` | Regenerates the live wallpaper (slow rotation, crossfaded so it loops seamlessly; needs ffmpeg) |
-| `install.sh` | Copies (or `--link`s) the configs into `~/.config`, plus launchers, desktop entries and icons |
+## Stack
 
-### Highlights
+| | |
+| --- | --- |
+| **OS** | NixOS 26.11 (flake, nixpkgs pinned), kernel 7.3 |
+| **Compositor** | niri 26.04, modular config in `home/niri/config.d/` |
+| **Shell** | iNiR (Quickshell): bar, overview, launcher, notifications, lock screen, OSDs, clipboard, region tools |
+| **Login** | SDDM, iNiR's `ii-pixel` theme with the Basalt wallpaper |
+| **Screenshots / recording** | [NiriCapture](https://github.com/r3dg0d/NiriCapture) + iNiR's recorder (kept in sync) |
+| **Terminal** | Ghostty, JetBrainsMono Nerd Font 12 |
+| **Theme** | dark (`prefer-dark`), Papirus-Dark icons, Bibata-Modern-Ice cursor (24), Darkly Qt style via the KDE platform theme |
+| **Apps** | Nautilus, Helium (web apps), Equibop, Mission Center, qBittorrent, ChatGPT, Claude Desktop, Claude Code |
+| **Audio** | PipeWire (Pulse, ALSA, JACK) + WirePlumber |
+| **GPU** | NVIDIA open kernel module 595.104.02 (RTX 4090) |
+| **VR** | WiVRn, SteamVR capability fix, VRChat with Proton-CachyOS / Proton-GE |
+| **Other** | Mullvad VPN, Flatpak, fwupd, GVFS/udisks2, nix-ld |
 
-- **niri:** 14px gaps, 14px rounded corners, violet focus ring and tinted shadows, slightly dimmed
-  inactive windows. Starts xwayland-satellite, the wallpaper (`~/.config/niri/wallpaper.sh`: live via
-  mpvpaper, paused while hidden; falls back to swaybg with the still), waybar, mako, and the Galaxy
-  hub / media / power daemons. Run `sh ~/.config/niri/wallpaper.sh static` for the still image. The
-  wallpapers also live at `/run/current-system/sw/share/wallpapers` (from `nix/rice.nix`), so they
-  work even if the copy into `~/.local/share/wallpapers` is missing.
-  Default binds kept, with `Mod+T` / `Mod+Return` → ghostty, `Mod+D` / `Mod+Space` → fuzzel
-  (Papirus-Dark icons, Cellforge), `Print` / `Mod+Shift+S` region screenshot, `Ctrl+Print` screen,
-  `Alt+Print` window (saved to `~/Pictures/Screenshots` and copied). Galaxy hub pages on
-  `Mod+Alt+W/S/U/V/A/N`, power menu on `Mod+Alt+P`, media on `Mod+Shift+M`.
-- **ghostty:** [NullType](https://github.com/r3dg0d/nulltype-font) with JetBrainsMono Nerd Font as
-  fallback, palette colors for all 16 ANSI slots, padding, 88% opacity with background blur, blinking
-  bar cursor in violet, and the [GhostFX](https://github.com/r3dg0d/ghostfx) `nebula` shader
-  (`config/ghostty/shaders/nebula-purple.glsl`, cyberpunk-purple / balanced / eco).
-- **waybar:** glassy pills in Cellforge and Zerodot: NixOS / fuzzel logo, workspaces, window title,
-  Kopuz now-playing, 12-hour clock, weather, tray, updates, VMs, storage, audio, network, power.
-  Clicks open the matching Galaxy widget.
-- **fuzzel / mako:** matching rounded, violet-bordered launcher (`✦  search the galaxy…`) and
-  notifications.
-- **fastfetch:** custom starfield logo and palette colors. (`install.sh` puts it back in
-  `~/.config/fastfetch` if that directory is missing.)
-- **SDDM:** the wallpaper with twinkling stars, a big clock, a centered glass login card, session
-  and power pills. No keyboard-layout box, so the stock theme's `zz` layout glitch is gone.
+> [!NOTE]
+> No desktop screenshot yet: I only publish screenshots I have checked for
+> private content. The wallpapers are in [`home/wallpapers/`](home/wallpapers).
 
-## Quickshell widgets ("Purple Galaxy")
+## My projects used here
 
-Live copies of the Quickshell 0.3 widgets from the running desktop. They share one look: a solid
-`#0e0a1c` fill with a painted nebula + starfield (`Nebula.qml`, one Canvas raster, so no gradient
-seam on rounded corners), thin luminous borders, status pills and Cellforge / Zerodot type.
+- **[NiriCapture](https://github.com/r3dg0d/NiriCapture)**, my niri port of
+  [HyprCapture](https://github.com/gfhdhytghd/HyprCapture): frozen-desktop
+  region/screen/window screenshots with an annotation editor, and
+  single-instance `wf-recorder` recording that iNiR's recorder widget sees and
+  can stop. Pulled in as a flake input pinned to a release.
+- **NixOS Updates widget** (`pkgs/nixos-update-glass/`): an iNiR widget that
+  checks the flake, Flatpak and firmware for updates and applies the ones you
+  review, authorising with `sudo` and a kdialog prompt.
 
-Quickshell 0.3 IPC does not run a function named `show` — launchers call `open()` (or `toggle`).
-Scripts use absolute paths and put `/run/wrappers/bin` ahead of `/run/current-system/sw/bin` so
-`sudo` is the setuid wrapper, not the unusable copy in the system profile.
+## Layout
 
-| Widget | What |
-|--------|------|
-| `galaxy/` | Kopuz music player (MPRIS, CAVA visualizer) + synced lyrics (LRCLIB, Genius fallback). `start.sh`; IPC `open` / `toggle` / `close` / `openLyrics` / `showMedia` |
-| `galaxy-hub/` | Control center: weather, storage (with a **What's using space?** button), NixOS / kernel updater, VMs, audio, network (`hub.py` backend). The updater watches nixpkgs and kernel.org for any newer series (`7.3`, `7.4`, `8.0`, …), test-builds the pinned NVIDIA 595 module against it, then offers `nixos-rebuild boot` only (running kernel stays until you reboot; a failed rebuild restores the kernel file). `kernel-upgrade.sh`, `update-all.sh`, `update-flakes.sh` |
-| `galaxy-power/` | Power menu overlay (lock, logout, suspend, hibernate, reboot, shutdown, firmware, UEFI). `Mod+Alt+P` |
-| `galaxy-vm/` | VM "Construct" windows for the [vmtools](https://github.com/r3dg0d/vmtools) suite (Android / Windows / Linux / iOS / macOS) |
-| `galaxy-disk/` | Disk map — a QDirStat / WinDirStat-style treemap with category tabs (Applications, AI Models, Games, VMs, Caches, Media, Projects, Other). `scan.py`; opens from the hub's storage page |
-| `screenshot/` | Screenshot preview / editor |
-| `deepfake/` | Front-end for [r3dg0d/deepfake](https://github.com/r3dg0d/deepfake) (also shipped in that repo's overlay) |
-| `system-osd/` | Volume / brightness / mic OSD for hardware keys |
-| `keystroke-noise/` | Popup for [KeystrokeNoise](https://github.com/r3dg0d/KeystrokeNoise) |
-| `obs-picker/` | Screencast picker for xdg-desktop-portal-wlr |
+```text
+.
+├── flake.nix / flake.lock      inputs pinned to exact revisions
+├── hosts/workstation/          host config + (sanitised) hardware-configuration.nix
+├── modules/
+│   ├── desktop/                niri, iNiR (+ SDDM theme, recorder patch), NiriCapture
+│   ├── hardware/               NVIDIA driver, kernel
+│   ├── services/               Mullvad, GVFS
+│   ├── gaming/                 VRChat, SteamVR, WiVRn
+│   └── applications/           ChatGPT, Claude Desktop, web apps, ReClip, qBittorrent
+├── home/
+│   ├── home.nix                Home Manager: niri config, cursor, GTK, Ghostty, iNiR first-run settings
+│   ├── inir-defaults.json      seeded once; iNiR keeps its config writable after that
+│   ├── niri/                   config.kdl + config.d/10…90 *.kdl
+│   └── wallpapers/             Basalt, Tidal (3440×1440)
+├── pkgs/nixos-update-glass/    iNiR update widget (Home Manager module)
+└── patches/                    iNiR recorder toggle fix
+```
 
-![Galaxy hub — NixOS / kernel updater](previews/hub-updater.png)
-
-![Galaxy hub — storage optimizer, opens the disk map](previews/hub-storage.png)
-
-![Orbit disk map](previews/disk-map.png)
-
-![Kopuz music player](previews/music.png)
-
-![Power menu](previews/power.png)
-
-![VM Construct](previews/vms.png)
-
-![Deepfake control center](previews/deepfake.png)
-
-![fuzzel](previews/fuzzel.png)
-
-![Galaxy hub — audio](previews/hub-audio.png)
-
-These are personal: several scripts use absolute `/home/r3dg0d` paths and expect tools from the
-NixOS config (quickshell, cava, playerctl, python3, ghostty). Destructive actions always confirm in
-the widget and run in a visible Ghostty so the sudo prompt is yours.
+Machine-specific values (user name, host name, where the flake lives) are in
+one `vars` block in [`flake.nix`](flake.nix). Only the host module imports
+hardware-specific modules.
 
 ## Install
 
-The easiest way is through [nixos-installer](https://github.com/r3dg0d/nixos-installer), which does
-everything below (`install.sh --rice` on a fresh install, or `post-install.sh` on an existing system).
+> [!WARNING]
+> This is a personal configuration for one machine (Intel CPU, NVIDIA RTX
+> 4090, 3440×1440 monitor). Read it before you build it, and never switch to
+> it without replacing the hardware configuration.
 
-By hand, on a channel-based NixOS 26.05 (or similar) system **without home-manager**:
+Prerequisites: an installed NixOS system with flakes enabled
+(`nix.settings.experimental-features = [ "nix-command" "flakes" ];`).
 
-```bash
-git clone https://github.com/r3dg0d/dotfiles ~/src/dotfiles
-# 1. system side: packages, font, SDDM theme
-#    add to imports in /etc/nixos/configuration.nix:  /home/<you>/src/dotfiles/nix/rice.nix
-#    optional: fonts, Quickshell, Kopuz, widgets — see nix/modules/README.md
-sudo nixos-rebuild switch
-# 2. user side: configs into ~/.config (existing files are backed up first),
-#    plus ~/.local/bin launchers, desktop entries and icons
-~/src/dotfiles/install.sh            # or --link to symlink, --dry-run to preview
+```sh
+git clone https://github.com/r3dg0d/dotfiles.git
+cd dotfiles
+
+# 1. Your hardware: replace the sanitised file with your own.
+nixos-generate-config --show-hardware-config > hosts/workstation/hardware-configuration.nix
+
+# 2. Your values: edit the `vars` block in flake.nix (user, hostName, flakePath).
+
+# 3. Your password: the user's hash is read from a root-only file outside git.
+sudo install -d -m 700 /etc/nixos/secrets
+mkpasswd -m yescrypt | sudo tee /etc/nixos/secrets/<user>.passwd >/dev/null
+sudo chmod 600 /etc/nixos/secrets/<user>.passwd
+
+# 4. Build first, then switch.
+nixos-rebuild build --flake .#nixos
+sudo nixos-rebuild switch --flake .#nixos
 ```
 
-Log out and pick **niri** in SDDM. For the Galaxy look you'll also want the three fonts
-(Cellforge, Zerodot, NullType) — import `nix/modules/fonts.nix` or install the TTFs from those
-repos — and Quickshell 0.3 (`nix/modules/quickshell.nix`).
+The flake output is named after `vars.hostName` (`nixos` here). Drop the
+modules you do not want from `hosts/workstation/configuration.nix`; without
+an NVIDIA GPU remove `modules/hardware/nvidia.nix` and
+`modules/hardware/kernel.nix`. The output block in
+`home/niri/config.d/90-user-extra.kdl` is for a 3440×1440 180 Hz monitor.
 
-## Changing colors
+## Configuration notes
 
-Edit `palette/palette.json`, then:
+- **niri** is managed by Home Manager (`xdg.configFile."niri"`): edit
+  `home/niri/config.d/*.kdl` here and rebuild. Check with
+  `niri validate -c home/niri/config.kdl`.
+- **iNiR** keeps `~/.config/inir/config.json` writable for its settings UI.
+  `home/inir-defaults.json` is only copied on first run (panel family,
+  default apps, icon theme, wallpaper).
+- **iNiR recorder patch:** `patches/inir-recorder-toggle.patch` makes a second
+  press of the record button stop the recording instead of starting another
+  one, and finalises the file. See [`patches/README.md`](patches/README.md).
+- **Environment** (set by niri for every app, `config.d/40-environment.kdl`):
+  `XDG_CURRENT_DESKTOP=niri`, `QT_QPA_PLATFORM=wayland`,
+  `QT_QPA_PLATFORMTHEME=kde`, `QT_STYLE_OVERRIDE=Darkly`,
+  `ELECTRON_OZONE_PLATFORM_HINT=auto`; system-wide `NIXOS_OZONE_WL=1`.
+- **Portals:** xdg-desktop-portal-wlr handles screencast and screenshot
+  requests (outputs are picked with `slurp`).
 
-```bash
-python3 tools/render.py           # templates/ -> config/
-python3 tools/gen-wallpaper.py    # optional: re-tint the wallpaper
-./install.sh
-```
+## Keybindings
+
+`Mod` is Super. The full list is in
+[`home/niri/config.d/70-binds.kdl`](home/niri/config.d/70-binds.kdl);
+iNiR shows a cheatsheet with `Mod+/`.
+
+| Keys | Action |
+| --- | --- |
+| `Mod+T`, `Mod+Return` | Ghostty |
+| `Mod+F` | Nautilus |
+| `Super+W` | Browser (iNiR) |
+| `Mod+Space` | iNiR overview / app search |
+| `Mod+Tab` | niri overview |
+| `Mod+V` | Clipboard history |
+| `Mod+N` / `Mod+Ctrl+N` | Right sidebar / control panel |
+| `Super+G` | iNiR overlay tools |
+| `Mod+Comma` | iNiR settings |
+| `Mod+Shift+Q` | Session menu |
+| `Mod+Alt+L` | Lock |
+| `Mod+Q` | Close window (asks if there is unsaved work) |
+| `Mod+D` / `Mod+Shift+F` | Maximise column / fullscreen |
+| `Mod+A` | Float / tile window |
+| `Mod+R` | Cycle column width |
+| `Mod+H/J/K/L`, arrows | Focus; with `Shift`, move |
+| `Mod+1…9` / `Mod+Ctrl+1…9` | Go to / move column to workspace |
+| `Print` | **NiriCapture** region screenshot with annotation |
+| `Ctrl+Print` or `Mod+Print` / `Alt+Print` | niri screen / window screenshot |
+| `Mod+Alt+R` | **NiriCapture** start/stop recording the focused screen |
+| `Mod+Alt+Shift+R` | **NiriCapture** start/stop recording a region |
+| `Mod+Shift+S` | iNiR region tools (screenshot, OCR, search, record) |
+| `Mod+Shift+X` / `Mod+Shift+A` | iNiR OCR / Google Lens on a region |
+| `Mod+Shift+R` | iNiR record a region with sound |
+| `Ctrl+Alt+T` | Wallpaper selector |
+| `Mod+Shift+W` | Cycle iNiR panel family |
+
+## Screenshots and recording
+
+[NiriCapture](https://github.com/r3dg0d/NiriCapture) is enabled in
+`modules/desktop/niricapture.nix` from its flake input.
+
+- `Print` runs `niricapture region`: the desktop freezes, you select and
+  annotate, then save to `~/Pictures/Screenshots` and/or copy.
+- `Mod+Alt+R` runs `niricapture-record toggle`: one recording per session in
+  the `niricapture-recording.service` user unit, saved to
+  `~/Videos/Recordings`.
+- iNiR's bar indicator, recording OSD and stop button follow NiriCapture
+  recordings, and `niricapture-record toggle` stops a recording that iNiR
+  started, because both use `wf-recorder` on the same display.
+
+## Security and privacy
+
+The repository is public and holds no secrets:
+
+- The user's password hash is read from `/etc/nixos/secrets/` at activation
+  and is not in git. `.gitignore` blocks secrets, keys, env files, shell
+  histories, logs, recordings and backups.
+- Disk UUIDs are replaced with labels in the published hardware config.
+- Private services that run on this machine are kept out of this repository.
+- Changes are scanned with Gitleaks and TruffleHog before they are pushed.
+
+## Previous setups
+
+- The deep-space niri rice (Waybar, Fuzzel, Mako, Galaxy Quickshell widgets,
+  deep-space SDDM theme) is on the
+  [`archive/deep-space`](https://github.com/r3dg0d/dotfiles/tree/archive/deep-space) branch.
+- The older Hyprland/Ambxst workstation config is on
+  [`nixos-workstation-archive`](https://github.com/r3dg0d/dotfiles/tree/nixos-workstation-archive).
+
+## Credits
+
+- [niri](https://github.com/niri-wm/niri) and its contributors
+- [iNiR](https://github.com/snowarch/inir) by snowarch, including the SDDM theme
+- [HyprCapture](https://github.com/gfhdhytghd/HyprCapture) by gfhdhytghd, upstream of NiriCapture
+- [Home Manager](https://github.com/nix-community/home-manager),
+  [Helium flake](https://github.com/amaanq/helium-flake),
+  [ReClip](https://github.com/averygan/reclip),
+  [Proton-CachyOS](https://github.com/CachyOS/proton-cachyos),
+  [Proton-GE](https://github.com/GloriousEggroll/proton-ge-custom),
+  [WiVRn](https://github.com/WiVRn/WiVRn),
+  [Bibata cursors](https://github.com/ful1e5/Bibata_Cursor),
+  [Papirus icons](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme),
+  [Ghostty](https://ghostty.org)
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The wallpaper is original procedural artwork, also MIT.
-The GhostFX nebula shader is MIT, from [r3dg0d/ghostfx](https://github.com/r3dg0d/ghostfx).
+MIT for this repository's own files (see [LICENSE](LICENSE)).
+`patches/inir-recorder-toggle.patch` modifies iNiR and is GPL-3.0 like iNiR.
+Upstream projects keep their own licenses.

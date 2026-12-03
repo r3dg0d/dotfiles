@@ -1,27 +1,62 @@
-# backups and editor leftovers
-*.bak
-*.bak-*
-*.swp
-*~
-imgui.ini
+# ── Never commit secrets ──────────────────────────────────────────────────────
+secrets/
+*.passwd
+*.age
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.gpg
+.env
+.env.*
+!.env.example
+*.ovpn
+wg*.conf
+*.kdbx
+*credentials*
+*token*
+!**/*token*.md
 
-# caches, bytecode, logs, venvs, model weights
-*.qmlc
-*.qmlcache
-.qmlcache/
+# Machine-local overrides and private modules
+local.nix
+private/
+*.local.nix
+
+# ── Build outputs ─────────────────────────────────────────────────────────────
+result
+result-*
+.direnv/
+
+# ── App state, caches and logs ────────────────────────────────────────────────
+*.log
+*.sqlite
+*.db
 __pycache__/
 *.pyc
-*.log
-*.qcow2
-*.gguf
-*.safetensors
-*.pt
-*.pth
-*.onnx
-venv/
-.venv/
-runtime/
+*.qmlc
+.qmlcache/
+.cache/
+imgui.ini
+*_history
+.zsh_history
+.bash_history
 
-# local screenshot staging (not for git)
-previews-staging/
-previews-staging.tar
+# ── Media that does not belong here ───────────────────────────────────────────
+*.mkv
+*.mp4
+*.webm
+Screenshots/
+Recordings/
+
+# ── Editor and backup leftovers ───────────────────────────────────────────────
+*.bak
+*.bak-*
+*.backup*
+*.pre-*
+*.orig
+*.rej
+*.swp
+*~
+.DS_Store

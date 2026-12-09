@@ -19,6 +19,12 @@
       url = "github:r3dg0d/NiriCapture/v0.1.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # PrivSec toolkit: privacy CLI tools, the `privsec` command and their
+    # iNiR widgets (Home Manager module, see hosts/workstation).
+    privsec-tools = {
+      url = "github:r3dg0d/privsec-tools";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Helium browser (not in nixpkgs), used for web-app shortcuts.
     helium.url = "github:amaanq/helium-flake/ae0f6aa2386da60f48ab8c5e12cfbc85159d53f7";
   };

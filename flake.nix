@@ -22,7 +22,7 @@
     # PrivSec toolkit: privacy CLI tools, the `privsec` command and their
     # iNiR widgets (Home Manager module, see hosts/workstation).
     privsec-tools = {
-      url = "github:r3dg0d/privsec-tools";
+      url = "github:r3dg0d/privsec-tools/v0.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Helium browser (not in nixpkgs), used for web-app shortcuts.

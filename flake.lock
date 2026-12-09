@@ -41,10 +41,29 @@
         "type": "github"
       }
     },
+    "fakeperson": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_6"
+      },
+      "locked": {
+        "lastModified": 1796808593,
+        "narHash": "sha256-n1NvdnsOaUCu2unibrAKv7fWBIgyJ4qWhcQ0eWwE/1o=",
+        "owner": "r3dg0d",
+        "repo": "fakeperson",
+        "rev": "ccf6c74ccfbe166a2f567a4ef007aff68b7621db",
+        "type": "github"
+      },
+      "original": {
+        "owner": "r3dg0d",
+        "ref": "v0.1.0",
+        "repo": "fakeperson",
+        "type": "github"
+      }
+    },
     "fileshred": {
       "inputs": {
         "flake-utils": "flake-utils_3",
-        "nixpkgs": "nixpkgs_6"
+        "nixpkgs": "nixpkgs_7"
       },
       "locked": {
         "lastModified": 1796792302,
@@ -269,7 +288,7 @@
     "macrandom": {
       "inputs": {
         "flake-utils": "flake-utils_4",
-        "nixpkgs": "nixpkgs_7"
+        "nixpkgs": "nixpkgs_8"
       },
       "locked": {
         "lastModified": 1796792126,
@@ -289,7 +308,7 @@
     "metaclean": {
       "inputs": {
         "flake-utils": "flake-utils_5",
-        "nixpkgs": "nixpkgs_8",
+        "nixpkgs": "nixpkgs_9",
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
@@ -310,7 +329,7 @@
     "mullvadctl": {
       "inputs": {
         "flake-utils": "flake-utils_6",
-        "nixpkgs": "nixpkgs_10",
+        "nixpkgs": "nixpkgs_11",
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
@@ -331,7 +350,7 @@
     "netidentity": {
       "inputs": {
         "flake-utils": "flake-utils_7",
-        "nixpkgs": "nixpkgs_12"
+        "nixpkgs": "nixpkgs_13"
       },
       "locked": {
         "lastModified": 1796792274,
@@ -387,6 +406,22 @@
     },
     "nixpkgs_10": {
       "locked": {
+        "lastModified": 1744536153,
+        "narHash": "sha256-awS2zRgF4uTwrOKwwiJcByDzDOdo3Q1rPZbiHQg/N38=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "18dd725c29603f582cf1900e0d25f9f1063dbf11",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_11": {
+      "locked": {
         "lastModified": 1796087880,
         "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
@@ -401,7 +436,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_11": {
+    "nixpkgs_12": {
       "locked": {
         "lastModified": 1744536153,
         "narHash": "sha256-awS2zRgF4uTwrOKwwiJcByDzDOdo3Q1rPZbiHQg/N38=",
@@ -417,7 +452,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_12": {
+    "nixpkgs_13": {
       "locked": {
         "lastModified": 1796087880,
         "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
@@ -433,7 +468,7 @@
         "type": "github"
       }
     },
-    "nixpkgs_13": {
+    "nixpkgs_14": {
       "locked": {
         "lastModified": 1796087880,
         "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
@@ -563,16 +598,16 @@
     },
     "nixpkgs_9": {
       "locked": {
-        "lastModified": 1744536153,
-        "narHash": "sha256-awS2zRgF4uTwrOKwwiJcByDzDOdo3Q1rPZbiHQg/N38=",
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "18dd725c29603f582cf1900e0d25f9f1063dbf11",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
+        "ref": "nixos-unstable",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -580,7 +615,7 @@
     "opsec-check": {
       "inputs": {
         "flake-utils": "flake-utils_8",
-        "nixpkgs": "nixpkgs_13"
+        "nixpkgs": "nixpkgs_14"
       },
       "locked": {
         "lastModified": 1796792420,
@@ -601,6 +636,7 @@
       "inputs": {
         "browserprivacy": "browserprivacy",
         "dnscheck": "dnscheck",
+        "fakeperson": "fakeperson",
         "fileshred": "fileshred",
         "macrandom": "macrandom",
         "metaclean": "metaclean",
@@ -612,16 +648,16 @@
         "opsec-check": "opsec-check"
       },
       "locked": {
-        "lastModified": 1796793844,
-        "narHash": "sha256-uniTowsRZzUaA1oNaZR2lTrQR7MdLP0yAcYjj3GUQHI=",
+        "lastModified": 1796809661,
+        "narHash": "sha256-bRJ4DY7+3YqP2qlhfxYN5bWRdN0qwNnrhbx2avHHftQ=",
         "owner": "r3dg0d",
         "repo": "privsec-tools",
-        "rev": "dda24f8c94161e2c353cd6ac93efe968a574c51d",
+        "rev": "69a46feeaf6634f7d83518dbaa80de565697bbf7",
         "type": "github"
       },
       "original": {
         "owner": "r3dg0d",
-        "ref": "v0.2.0",
+        "ref": "v0.3.0",
         "repo": "privsec-tools",
         "type": "github"
       }
@@ -657,7 +693,7 @@
     },
     "rust-overlay_2": {
       "inputs": {
-        "nixpkgs": "nixpkgs_9"
+        "nixpkgs": "nixpkgs_10"
       },
       "locked": {
         "lastModified": 1796256626,
@@ -675,7 +711,7 @@
     },
     "rust-overlay_3": {
       "inputs": {
-        "nixpkgs": "nixpkgs_11"
+        "nixpkgs": "nixpkgs_12"
       },
       "locked": {
         "lastModified": 1796256626,

@@ -46,16 +46,16 @@
         "nixpkgs": "nixpkgs_6"
       },
       "locked": {
-        "lastModified": 1796792245,
-        "narHash": "sha256-bW34d5B/jZKkQ1Zd4JvzKchJigKbvVGMy9qt90oGWI0=",
+        "lastModified": 1797937944,
+        "narHash": "sha256-8UP1JiShk5GVPU56zcebsqIDIlZFeakXf+2pTqYWu+Q=",
         "owner": "r3dg0d",
         "repo": "dnscheck",
-        "rev": "d2c24839ab51e91ed29a9a980e3b884e35158280",
+        "rev": "20199602ee82f43cdcfd74ae639ef462e5356323",
         "type": "github"
       },
       "original": {
         "owner": "r3dg0d",
-        "ref": "v0.2.0",
+        "ref": "v0.2.1",
         "repo": "dnscheck",
         "type": "github"
       }
@@ -65,16 +65,16 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1796808593,
-        "narHash": "sha256-n1NvdnsOaUCu2unibrAKv7fWBIgyJ4qWhcQ0eWwE/1o=",
+        "lastModified": 1797937409,
+        "narHash": "sha256-OdqWxxl0nfO340La7hu/guN3QoiLwxdhaab/uXByAsg=",
         "owner": "r3dg0d",
         "repo": "fakeperson",
-        "rev": "ccf6c74ccfbe166a2f567a4ef007aff68b7621db",
+        "rev": "6fd102281101b1c50dae2bd8edc0253a29d1ec7c",
         "type": "github"
       },
       "original": {
         "owner": "r3dg0d",
-        "ref": "v0.1.0",
+        "ref": "v0.1.1",
         "repo": "fakeperson",
         "type": "github"
       }
@@ -653,16 +653,16 @@
         "nixpkgs": "nixpkgs_15"
       },
       "locked": {
-        "lastModified": 1796792420,
-        "narHash": "sha256-UNX5u8eQU9URbF/lCUkDFSPrcbjrKA0tazoAOJqYifs=",
+        "lastModified": 1797937418,
+        "narHash": "sha256-YKsRqmbvxzpWBsAZkBfDBaIt20GgP3NpnwVhvMOcYaw=",
         "owner": "r3dg0d",
         "repo": "opsec-check",
-        "rev": "4ea2abf171d1d305a367ad7ee5221d259d071690",
+        "rev": "c62a7d8c98ec2ba8cfba919eaae8bae55e04a15b",
         "type": "github"
       },
       "original": {
         "owner": "r3dg0d",
-        "ref": "v0.3.0",
+        "ref": "v0.3.1",
         "repo": "opsec-check",
         "type": "github"
       }
@@ -684,16 +684,16 @@
         "opsec-check": "opsec-check"
       },
       "locked": {
-        "lastModified": 1797930290,
-        "narHash": "sha256-3Bz1QOpE6R7gUs4BwiNr/AUfwhyM4iRcBujIi+xmqhg=",
+        "lastModified": 1797939775,
+        "narHash": "sha256-RBYDHteE2NBdGvLk7qXVjUX/nm9ySgHPCI2JfC6KkQk=",
         "owner": "r3dg0d",
         "repo": "privsec-tools",
-        "rev": "99626a2bacb7a63cf38b991a5db20b793471aa20",
+        "rev": "dfa4ab91fcbf764d0e78c025c82243cf85f1a4ea",
         "type": "github"
       },
       "original": {
         "owner": "r3dg0d",
-        "ref": "v0.4.0",
+        "ref": "v0.5.1",
         "repo": "privsec-tools",
         "type": "github"
       }

@@ -88,12 +88,18 @@
     useUserPackages = true;
     backupFileExtension = "pre-inir-20261124";
     users.${vars.user} = {
-      imports = [ ../../home/home.nix ../../pkgs/nixos-update-glass/home-manager.nix ];
+      imports = [
+        ../../home/home.nix
+        ../../pkgs/nixos-update-glass/home-manager.nix
+        inputs.privsec-tools.homeManagerModules.default
+      ];
       programs.nixosUpdateGlass = {
         enable = true;
         inherit (vars) flakePath;
         output = config.networking.hostName;
       };
+      # PrivSec tools, `privsec`, their iNiR widgets and the Control Center.
+      programs.privsec.enable = true;
     };
   };
 
